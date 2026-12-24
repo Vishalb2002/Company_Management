@@ -15,4 +15,5 @@ export default defineConfig({
     },
   },
   plugins: [react(), tailwindcss()],
+  base: 'https://github.com/Vishalb2002/Company_Management.git',
 })
