@@ -229,7 +229,7 @@ export function AppRouter() {
           <Route path="/dashboard/reports/customers" element={<CustomerReportPage />} />
           <Route path="/dashboard/reports/invoices" element={<InvoiceReportPage />} />
           <Route path="/dashboard/reports/tax" element={<TaxReportPage />} />
-          <Route
+          {/* <Route
                 path="/dashboard/users"
                 element={
                   <ProtectedPermissionRoute user={currentUser} isAuthenticated={isAuthenticated} requiredPermission="users.view">
@@ -260,7 +260,7 @@ export function AppRouter() {
                 <EditUserPage />
               </ProtectedPermissionRoute>
             }
-          />
+          /> */}
           {upcomingModules.map((mod) => (
             <Route
               key={mod.id}
