@@ -11,10 +11,8 @@ import type {
   LedgerSourcePayment,
   LedgerSummary,
   LedgerTransaction,
-  LedgerTransactionWithBalance,
 } from '@/features/ledger/types/ledger.types';
 import {
-  aggregateOverviewSummary,
   buildAccountLedgerTransactions,
   buildLedgerAccountRow,
   computeRunningBalances,

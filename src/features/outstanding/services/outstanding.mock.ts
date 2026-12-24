@@ -2,7 +2,6 @@ import type {
   CompanyOutstandingRow,
   CustomerOutstandingDetail,
   CustomerOutstandingRow,
-  OutstandingFilters,
   OutstandingServiceContract,
   SourceInvoiceRecord,
   SourcePaymentRecord,

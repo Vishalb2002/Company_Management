@@ -7,7 +7,6 @@ import type {
   CompanyOutstandingRow,
   CustomerOutstandingDetail,
   CustomerOutstandingRow,
-  OutstandingFilters,
   OutstandingInvoiceItem,
   OutstandingServiceContract,
   OutstandingSummaryMetrics,

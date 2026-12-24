@@ -607,7 +607,7 @@ export const mockInvoiceService: InvoiceServiceContract = {
 
     return toListItem(updated);
   },
-  updatePaymentSummary: function (invoiceId: string, arg1: { paidAmount: number; balanceDue: number; effectiveStatus: 'ISSUED' | 'PARTIALLY_PAID' | 'PAID' | 'OVERDUE'; }): unknown {
+  updatePaymentSummary: function (_invoiceId: string, _arg1: { paidAmount: number; balanceDue: number; effectiveStatus: 'ISSUED' | 'PARTIALLY_PAID' | 'PAID' | 'OVERDUE'; }): unknown {
     throw new Error('Function not implemented.');
   }
 };
