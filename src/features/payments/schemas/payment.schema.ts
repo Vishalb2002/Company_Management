@@ -6,8 +6,8 @@ export const recordPaymentSchema = z
     customerId: z.string().trim().min(1, 'Select a customer.'),
     invoiceId: z.string().trim().min(1, 'Select an eligible invoice.'),
     paymentDate: z.string().trim().min(1, 'Payment date is required.'),
-    amount: z.coerce
-      .number()
+       amount: z
+      .number({ message: 'Enter a valid amount.' })
       .finite('Enter a valid amount.')
       .gt(0, 'Payment amount must be greater than zero.'),
     method: z.enum(['CASH', 'BANK_TRANSFER', 'UPI', 'QR_SIMULATED', 'CHEQUE', 'OTHER']),

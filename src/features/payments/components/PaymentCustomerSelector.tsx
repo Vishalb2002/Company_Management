@@ -4,8 +4,9 @@ export interface CompanyAssociatedCustomerOption {
   customerCode: string;
   companyCustomerCode: string;
   fullName: string;
-  mobile?: string;
+  mobile: string;
 }
+
 
 interface PaymentCustomerSelectorProps {
   companyId: string;

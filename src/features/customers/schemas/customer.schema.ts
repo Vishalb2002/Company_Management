@@ -32,13 +32,13 @@ export const companyAssignmentItemSchema = z.object({
   companyId: z.string().trim().min(1, 'Company selection is required.'),
   companyCustomerCode: z.string().trim().min(1, 'Company customer ID is required.'),
   accountStatus: z.enum(['ACTIVE', 'INACTIVE']),
-  openingBalance: z.coerce
-    .number()
+  openingBalance: z
+    .number({ message: 'Enter a valid opening balance.' })
     .finite('Enter a valid opening balance.')
     .min(-100000000, 'Opening balance is out of range.')
     .max(100000000, 'Opening balance is out of range.'),
-  creditLimit: z.coerce
-    .number()
+  creditLimit: z
+    .number({ message: 'Enter a valid credit limit.' })
     .finite('Enter a valid credit limit.')
     .min(0, 'Credit limit cannot be negative.')
     .max(100000000, 'Credit limit is out of range.'),
@@ -103,13 +103,13 @@ export const manageCompanyAssociationSchema = z.object({
   companyId: z.string().trim().min(1, 'Select an active company.'),
   companyCustomerCode: z.string().trim().optional(),
   accountStatus: z.enum(['ACTIVE', 'INACTIVE']),
-  openingBalance: z.coerce
-    .number()
+  openingBalance: z
+    .number({ message: 'Enter a valid opening balance.' })
     .finite('Enter a valid opening balance.')
     .min(-100000000, 'Opening balance is out of range.')
     .max(100000000, 'Opening balance is out of range.'),
-  creditLimit: z.coerce
-    .number()
+  creditLimit: z
+    .number({ message: 'Enter a valid credit limit.' })
     .finite('Enter a valid credit limit.')
     .min(0, 'Credit limit must be 0 or greater.')
     .max(100000000, 'Credit limit is out of range.'),

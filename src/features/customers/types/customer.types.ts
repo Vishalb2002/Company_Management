@@ -60,7 +60,7 @@ export interface EnrichedCompanyAssociation extends CustomerCompanyAccount {
 }
 
 export interface CustomerListItem extends GlobalCustomer {
-  phone: any;
+  phone?: any;
   associatedCompanies: Array<{
     associationId: string;
     companyId: string;
@@ -89,12 +89,13 @@ export interface CustomerDetailPayload {
 
 export interface InitialCompanyAssignmentInput {
   companyId: string;
-  companyCustomerCode?: string;
+  companyCustomerCode: string;
   accountStatus: CompanyAccountStatus;
   openingBalance: number;
   creditLimit: number;
   paymentTerms: PaymentTermsOption;
 }
+
 
 export interface CreateCustomerPayload {
   fullName: string;

@@ -12,11 +12,12 @@ export const createLedgerAdjustmentSchema = z.object({
     .trim()
     .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD date format.'),
   adjustmentType: z.enum(['DEBIT_ADJUSTMENT', 'CREDIT_ADJUSTMENT']),
-  amount: z.coerce
-    .number()
+   amount: z
+    .number({ message: 'Amount must be a valid number.' })
     .finite('Amount must be a valid number.')
     .gt(0, 'Adjustment amount must be greater than zero.')
     .max(100_000_000, 'Amount exceeds supported limit.'),
+
   reason: z
     .string()
     .trim()
