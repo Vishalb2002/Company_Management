@@ -6,8 +6,6 @@ import type {
   InvoiceReportData,
   PaymentReportData,
   ReceivablesReportData,
-  ReportExportType,
-  ReportFilterState,
   ReportsOverviewPayload,
   ReportsServiceContract,
   SalesReportData,

@@ -126,13 +126,6 @@ function CreateCustomerFormInner({
     await onSubmitCreate({
         ...values,
         companyAssignments: assignments,
-        fullName: '',
-        mobile: '',
-        customerType: 'INDIVIDUAL',
-        billingAddress: undefined,
-        shippingAddress: undefined,
-        shippingSameAsBilling: false,
-        globalStatus: 'ACTIVE'
     });
   });
 
