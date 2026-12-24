@@ -164,7 +164,7 @@ export function AppRouter() {
   const upcomingModules = DASHBOARD_NAV_ITEMS.filter((item) => !item.implemented);
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<Navigate to={AUTH_ROUTES.login} replace />} />
 
