@@ -552,6 +552,11 @@ function EditDraftInvoiceFormInner({
       ...values,
       items,
       saveAs,
+      customerId: '',
+      invoiceDate: '',
+      dueDate: '',
+      invoiceType: 'GST',
+      placeOfSupply: ''
     });
   });
 

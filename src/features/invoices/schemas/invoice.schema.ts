@@ -5,22 +5,22 @@ export const invoiceLineItemSchema = z
     id: z.string().min(1),
     description: z.string().trim().min(1, 'Item description is required.'),
     hsnSacCode: z.string().trim().max(20).optional(),
-    quantity: z.coerce
-      .number()
+    quantity: z
+      .number({ message: 'Quantity must be a valid number.' })
       .finite('Quantity must be a valid number.')
       .gt(0, 'Quantity must be greater than 0.'),
     unit: z.string().trim().min(1, 'Unit is required.'),
-    rate: z.coerce
-      .number()
+    rate: z
+      .number({ message: 'Rate must be a valid number.' })
       .finite('Rate must be a valid number.')
       .min(0, 'Rate cannot be negative.'),
     discountType: z.enum(['PERCENTAGE', 'FIXED']),
-    discountValue: z.coerce
-      .number()
+    discountValue: z
+      .number({ message: 'Discount must be a valid number.' })
       .finite('Discount must be a valid number.')
       .min(0, 'Discount cannot be negative.'),
-    taxRate: z.coerce
-      .number()
+    taxRate: z
+      .number({ message: 'Tax rate must be a valid number.' })
       .finite('Tax rate must be a valid number.')
       .min(0, 'Tax rate cannot be negative.')
       .max(100, 'Tax rate cannot exceed 100%.'),

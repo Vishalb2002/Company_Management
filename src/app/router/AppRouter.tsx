@@ -144,11 +144,11 @@ import { CustomerOutstandingPage } from '@/features/outstanding/pages/CustomerOu
 import { CompanyOutstandingPage } from '@/features/outstanding/pages/CompanyOutstandingPage';
 import { ReportsDashboardPage } from '@/features/reports/pages/ReportsDashboardPage';
 import { CompanyReportPage, CustomerReportPage, InvoiceReportPage, PaymentReportPage, ReceivablesReportPage, SalesReportPage, TaxReportPage } from '@/features/reports/pages/SalesReportPage';
-import { ProtectedPermissionRoute } from '@/features/users/components/PermissionGuard';
-import { EditUserPage } from '@/features/users/pages/EditUserPage';
-import { UserDetailsPage } from '@/features/users/pages/UserDetailsPage';
-import { CreateUserPage } from '@/features/users/pages/CreateUserPage';
-import { UsersPage } from '@/features/users/pages/UsersPage';
+// import { ProtectedPermissionRoute } from '@/features/users/components/PermissionGuard';
+// import { EditUserPage } from '@/features/users/pages/EditUserPage';
+// import { UserDetailsPage } from '@/features/users/pages/UserDetailsPage';
+// import { CreateUserPage } from '@/features/users/pages/CreateUserPage';
+// import { UsersPage } from '@/features/users/pages/UsersPage';
 
 function ProtectedDashboardShell() {
   return (
