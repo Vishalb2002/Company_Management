@@ -202,6 +202,7 @@ function buildSeedInvoices(): PersistedInvoiceState {
       recordStatus: 'ISSUED',
       createdAt: '2026-11-10T10:00:00.000Z',
       updatedAt: '2026-11-10T10:00:00.000Z',
+      grandTotal: 0
     },
     {
       id: 'inv_002',
@@ -236,6 +237,7 @@ function buildSeedInvoices(): PersistedInvoiceState {
       recordStatus: 'ISSUED',
       createdAt: '2026-11-01T09:15:00.000Z',
       updatedAt: '2026-11-01T09:15:00.000Z',
+      grandTotal: 0
     },
     {
       id: 'inv_003',
@@ -270,6 +272,7 @@ function buildSeedInvoices(): PersistedInvoiceState {
       recordStatus: 'DRAFT',
       createdAt: '2026-12-01T14:00:00.000Z',
       updatedAt: '2026-12-01T14:00:00.000Z',
+      grandTotal: 0
     },
     {
       id: 'inv_004',
@@ -305,6 +308,7 @@ function buildSeedInvoices(): PersistedInvoiceState {
       cancelledReason: 'Order revised by customer prior to dispatch.',
       createdAt: '2026-10-15T11:20:00.000Z',
       updatedAt: '2026-10-18T16:00:00.000Z',
+      grandTotal: 0
     },
   ];
 
@@ -352,6 +356,8 @@ function toListItem(record: InvoiceRecord): InvoiceListItem {
     ...record,
     balanceDue,
     effectiveStatus,
+    currency: 'INR',
+    paidAmount: Math.max(0, record.grandTotal - balanceDue),
   };
 }
 
@@ -451,8 +457,7 @@ export const mockInvoiceService: InvoiceServiceContract = {
       payload.customerId
     );
 
-    const effectiveInvoiceType =
-      payload.invoiceType === 'GST' && !company.gst.gstRegistered ? 'NON_GST' : payload.invoiceType;
+    const effectiveInvoiceType = payload.invoiceType === 'GST' && !company.gst.gstRegistered ? 'NON_GST' : payload.invoiceType;
 
     const { lineItems, totals } = calculateInvoiceBreakdown({
       items: payload.items,
@@ -485,14 +490,14 @@ export const mockInvoiceService: InvoiceServiceContract = {
       referenceNumber: payload.referenceNumber?.trim() || undefined,
       purchaseOrderNumber: payload.purchaseOrderNumber?.trim() || undefined,
       notes: payload.notes?.trim() || undefined,
-      termsAndConditions:
-        payload.termsAndConditions?.trim() || DEFAULT_TERMS_AND_CONDITIONS,
+      termsAndConditions: payload.termsAndConditions?.trim() || DEFAULT_TERMS_AND_CONDITIONS,
       items: lineItems,
       totals,
       demoPaidAmount: 0,
       recordStatus: payload.saveAs,
       createdAt: now,
       updatedAt: now,
+      grandTotal: 0
     };
 
     invoiceState = {
@@ -535,8 +540,7 @@ export const mockInvoiceService: InvoiceServiceContract = {
       payload.customerId
     );
 
-    const effectiveInvoiceType =
-      payload.invoiceType === 'GST' && !company.gst.gstRegistered ? 'NON_GST' : payload.invoiceType;
+    const effectiveInvoiceType = payload.invoiceType === 'GST' && !company.gst.gstRegistered ? 'NON_GST' : payload.invoiceType;
 
     const { lineItems, totals } = calculateInvoiceBreakdown({
       items: payload.items,
@@ -560,8 +564,7 @@ export const mockInvoiceService: InvoiceServiceContract = {
       referenceNumber: payload.referenceNumber?.trim() || undefined,
       purchaseOrderNumber: payload.purchaseOrderNumber?.trim() || undefined,
       notes: payload.notes?.trim() || undefined,
-      termsAndConditions:
-        payload.termsAndConditions?.trim() || DEFAULT_TERMS_AND_CONDITIONS,
+      termsAndConditions: payload.termsAndConditions?.trim() || DEFAULT_TERMS_AND_CONDITIONS,
       items: lineItems,
       totals,
       recordStatus: payload.saveAs,
@@ -604,4 +607,7 @@ export const mockInvoiceService: InvoiceServiceContract = {
 
     return toListItem(updated);
   },
+  updatePaymentSummary: function (invoiceId: string, arg1: { paidAmount: number; balanceDue: number; effectiveStatus: 'ISSUED' | 'PARTIALLY_PAID' | 'PAID' | 'OVERDUE'; }): unknown {
+    throw new Error('Function not implemented.');
+  }
 };

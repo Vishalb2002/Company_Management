@@ -382,7 +382,7 @@ export function buildPaymentReport(
       total: number;
     }
   >();
-  const methodMap = new Map<PaymentReportRecord['method'], MethodDistributionItem>();
+  const methodMap = new Map<ReportPaymentRecord['method'], MethodDistributionItem>();
   const statusMap = new Map<string, StatusDistributionItem>();
 
   for (const p of inPeriod) {

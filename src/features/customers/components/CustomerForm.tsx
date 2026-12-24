@@ -124,8 +124,15 @@ function CreateCustomerFormInner({
     }
     setAssignmentError(undefined);
     await onSubmitCreate({
-      ...values,
-      companyAssignments: assignments,
+        ...values,
+        companyAssignments: assignments,
+        fullName: '',
+        mobile: '',
+        customerType: 'INDIVIDUAL',
+        billingAddress: undefined,
+        shippingAddress: undefined,
+        shippingSameAsBilling: false,
+        globalStatus: 'ACTIVE'
     });
   });
 

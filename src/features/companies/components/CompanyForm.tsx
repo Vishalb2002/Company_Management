@@ -145,9 +145,12 @@ function CreateCompanyFormInner({
     defaultValues: DEFAULT_CREATE_VALUES,
   });
 
-  const onValid = handleSubmit(async (values) => {
-    await onSubmitCreate(values);
+ const onValid = handleSubmit(async (values) => {
+  await onSubmitCreate({
+    ...values,
+    companyCode: values.companyCode ?? '',
   });
+});
 
   return (
     <form onSubmit={onValid} noValidate className="space-y-8">

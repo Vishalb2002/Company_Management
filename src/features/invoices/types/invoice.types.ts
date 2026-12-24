@@ -73,6 +73,7 @@ export interface InvoiceCompanySnapshot {
 }
 
 export interface InvoiceRecord {
+  grandTotal: number;
   id: string;
   invoiceNumber: string; // Unique within companyId
   companyId: string; // Immutable after issue
@@ -149,4 +150,15 @@ export interface InvoiceServiceContract {
     payload: UpdateDraftInvoicePayload
   ): Promise<InvoiceListItem>;
   cancelInvoice(invoiceId: string, reason?: string): Promise<InvoiceListItem>;
+}
+
+export type InvoiceStatus = InvoiceLifecycleStatus;
+
+export interface InvoiceSimulatedPayment {
+  simulatedPaidAmount?: number;
+}
+
+export interface Invoice extends InvoiceRecord {
+  status: InvoiceStatus;
+  simulatedPayment?: InvoiceSimulatedPayment;
 }
