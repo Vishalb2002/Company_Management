@@ -15,5 +15,5 @@ export default defineConfig({
     },
   },
   plugins: [react(), tailwindcss()],
-  base: '/Company_Management/login',
+  base: '/Company_Management/',
 })
